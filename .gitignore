@@ -1,0 +1,4 @@
+node_modules/
+.env
+*.key
+PAID_CALL_PROOF.local.json
