@@ -7,6 +7,8 @@ ElizaOS plugin that lets an agent buy [Blockchain IQ](https://www.blockchainiq.c
 | `GET_BIQ_MARKET_BRIEF` | `/api/x402/v1/brief`: BTC/ETH/SOL/XRP prices and moves, events in the next 48h, risk flags | $0.01 |
 | `GET_BIQ_EVENT_RISK` | `/api/x402/v1/event-risk`: US data releases, central banks, Treasury auctions, crypto milestones (7 days by default, "next N days" in the message sets `days`) | $0.05 |
 
+Paid requests carry the Made By DevX partner tag for attribution. Made By DevX may earn a share of the sale; this does not change the price you pay.
+
 Each reply includes the data as text plus the x402 settlement proof (payer, network, transaction hash, Basescan link).
 
 ## Install

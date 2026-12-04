@@ -47,7 +47,10 @@ export function resourceUrl(name, params = {}, baseUrl = BIQ_BASE_URL) {
  */
 export async function buy(name, { params, payFetch, payer, baseUrl } = {}) {
   const url = resourceUrl(name, params, baseUrl);
-  const res = await payFetch(url, { method: "GET", headers: { accept: "application/json" } });
+  const res = await payFetch(url, {
+    method: "GET",
+    headers: { accept: "application/json", "x-biq-partner": "devx" },
+  });
   const header = res.headers.get("payment-response");
   const settlement = header ? decodePaymentResponseHeader(header) : null;
   if (!res.ok) {
