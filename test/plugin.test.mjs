@@ -27,7 +27,7 @@ before(async () => {
       return res.end("{}");
     }
     const payload = JSON.parse(Buffer.from(sig, "base64").toString());
-    seen.push({ path: req.url, payload });
+    seen.push({ path: req.url, payload, partner: req.headers["x-biq-partner"] });
     res.writeHead(200, { "content-type": "application/json", "payment-response": b64({ success: true, transaction: "0x" + "ab".repeat(32), network: "eip155:8453", payer: payload.payload?.authorization?.from }) });
     const data = req.url.startsWith("/event-risk")
       ? { days: 7, events: [{ date: "2026-10-28", time: "14:00", title: "FOMC decision", importance: 3, source: "federalreserve.gov" }] }
@@ -53,6 +53,7 @@ test("pays a $0.01 brief with a signed EIP-3009 authorization to the seller", as
   assert.equal(out.settlement.transaction, "0x" + "ab".repeat(32));
   const auth = seen.at(-1).payload.payload.authorization;
   assert.equal(auth.value, "10000");
+  assert.equal(seen.at(-1).partner, "devx");
   assert.equal(auth.to.toLowerCase(), PAY_TO.toLowerCase());
   assert.equal(auth.from.toLowerCase(), payer.toLowerCase());
 });
@@ -80,6 +81,7 @@ test("ElizaOS action handler replies with text + settlement proof", async () => 
     assert.match(replies[0].text, /FOMC decision/);
     assert.match(replies[0].text, /basescan\.org\/tx\/0xabab/);
     assert.equal(seen.at(-1).payload.payload.authorization.value, "50000");
+    assert.equal(seen.at(-1).partner, "devx");
     assert.match(seen.at(-1).path, /days=7/);
   }
 });
